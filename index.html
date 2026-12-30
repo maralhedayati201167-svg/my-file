@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مارال | پشتیبانی فنی</title>
+  <style>
+    :root {
+      --sky: #38bdf8;
+      --sky-deep: #0284c7;
+      --sky-soft: #e0f2fe;
+      --ink: #0c4a6e;
+      --muted: #0369a1;
+      --card: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Tahoma, "Geeza Pro", "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 100% 0%, #bae6fd 0%, transparent 42%),
+        radial-gradient(circle at 0% 100%, #7dd3fc 0%, transparent 36%),
+        linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 48%, #bae6fd 100%);
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+
+    main {
+      width: min(100%, 640px);
+      background: var(--card);
+      border: 1px solid #bae6fd;
+      border-radius: 28px;
+      box-shadow: 0 18px 50px rgba(2, 132, 199, 0.16);
+      padding: 36px 28px 32px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 18px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--sky-soft);
+      color: var(--sky-deep);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .badge span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sky);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      line-height: 1.2;
+    }
+
+    .role {
+      margin: 8px 0 0;
+      color: var(--sky-deep);
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .intro {
+      margin: 22px 0 0;
+      line-height: 1.9;
+      font-size: 1.05rem;
+    }
+
+    .skills {
+      list-style: none;
+      margin: 26px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .skills li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #f0f9ff;
+      border: 1px solid #e0f2fe;
+      line-height: 1.7;
+    }
+
+    .skills b {
+      flex: 0 0 32px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--sky);
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    .mail {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 28px;
+      min-height: 52px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--sky-deep);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      line-height: 1.6;
+      text-align: center;
+      overflow-wrap: anywhere;
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28);
+    }
+
+    .mail:hover,
+    .mail:focus-visible {
+      background: #0369a1;
+    }
+
+    .mail:focus-visible {
+      outline: 3px solid #7dd3fc;
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+        place-items: start center;
+      }
+
+      main {
+        border-radius: 22px;
+        padding: 28px 18px 22px;
+      }
+
+      .intro {
+        font-size: 1rem;
+      }
+
+      .skills li {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="badge"><span></span>صفحه شخصی</p>
+    <h1>مارال</h1>
+    <p class="role">پشتیبانی فنی</p>
+    <p class="intro">
+      کنار کاربران می‌مانم تا مشکل نرم‌افزار روشن و قابل پیگیری شود.<br>
+      از داده و لاگ شروع می‌کنم و تا رسیدن به علت اصلی خطا ادامه می‌دهم.
+    </p>
+    <ul class="skills">
+      <li><b>۱</b>کار با SQL</li>
+      <li><b>۲</b>بررسی و عیب‌یابی مشکلات نرم‌افزار</li>
+      <li><b>۳</b>خواندن لاگ سیستم</li>
+    </ul>
+    <a class="mail" href="mailto:maral.hedayati201167@gmali.com">maral.hedayati201167@gmali.com</a>
+  </main>
+</body>
+</html>
