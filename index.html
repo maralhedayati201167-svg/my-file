@@ -6,17 +6,13 @@
   <title>مارال | پشتیبانی فنی</title>
   <style>
     :root {
-      --sky: #38bdf8;
-      --sky-deep: #0284c7;
-      --sky-soft: #e0f2fe;
-      --ink: #0c4a6e;
-      --muted: #0369a1;
-      --card: #ffffff;
+      --ink: #1e1b4b;
+      --muted: #4338ca;
+      --line: rgba(99, 102, 241, 0.18);
+      --card: rgba(255, 255, 255, 0.86);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -24,158 +20,401 @@
       font-family: Tahoma, "Geeza Pro", "Segoe UI", sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 100% 0%, #bae6fd 0%, transparent 42%),
-        radial-gradient(circle at 0% 100%, #7dd3fc 0%, transparent 36%),
-        linear-gradient(160deg, #f0f9ff 0%, #e0f2fe 48%, #bae6fd 100%);
-      display: grid;
-      place-items: center;
-      padding: 24px 16px;
+        radial-gradient(ellipse 55% 45% at 100% 0%, #e0f2fe 0%, transparent 62%),
+        radial-gradient(ellipse 48% 42% at 0% 100%, #4c1d95 0%, transparent 58%),
+        radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.55), transparent 36%),
+        radial-gradient(circle at 12% 18%, rgba(196, 181, 253, 0.95), transparent 34%),
+        linear-gradient(148deg, #f5f3ff 0%, #ddd6fe 24%, #818cf8 52%, #38bdf8 78%, #6d28d9 100%);
+    }
+
+    .scene {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      padding: 36px 16px;
+    }
+
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+      background-size: 42px 42px;
+      mask-image: radial-gradient(circle at 50% 40%, #000 20%, transparent 75%);
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      pointer-events: none;
+    }
+
+    .orb-a {
+      width: 180px;
+      height: 180px;
+      top: 8%;
+      left: 7%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.85), rgba(125, 211, 252, 0));
+    }
+
+    .orb-b {
+      width: 240px;
+      height: 240px;
+      right: 4%;
+      bottom: 6%;
+      background: radial-gradient(circle, rgba(76, 29, 149, 0.45), rgba(76, 29, 149, 0));
+    }
+
+    .nodes {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
     }
 
     main {
-      width: min(100%, 640px);
+      position: relative;
+      width: min(100%, 760px);
+      margin: 0 auto;
       background: var(--card);
-      border: 1px solid #bae6fd;
-      border-radius: 28px;
-      box-shadow: 0 18px 50px rgba(2, 132, 199, 0.16);
-      padding: 36px 28px 32px;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 32px;
+      box-shadow:
+        0 24px 60px rgba(49, 46, 129, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(10px);
+      padding: 32px 28px 28px;
     }
 
-    .badge {
-      display: inline-flex;
+    header {
+      display: flex;
       align-items: center;
-      gap: 8px;
-      margin: 0 0 18px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--sky-soft);
-      color: var(--sky-deep);
-      font-size: 0.85rem;
-      font-weight: 700;
+      gap: 16px;
     }
 
-    .badge span {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--sky);
+    .mark {
+      flex: 0 0 72px;
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.8rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #38bdf8 0%, #6366f1 48%, #7c3aed 100%);
+      box-shadow: 0 12px 24px rgba(99, 102, 241, 0.35);
+    }
+
+    .kicker {
+      margin: 0 0 4px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0;
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(2rem, 6vw, 2.8rem);
-      line-height: 1.2;
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      line-height: 1.15;
     }
 
     .role {
-      margin: 8px 0 0;
-      color: var(--sky-deep);
-      font-size: 1.05rem;
+      margin: 6px 0 0;
+      font-weight: 700;
+      background: linear-gradient(90deg, #0284c7, #6d28d9);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .chips li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #f8fafc, #eef2ff);
+      border: 1px solid var(--line);
+      color: #3730a3;
+      font-size: 0.82rem;
       font-weight: 700;
     }
 
+    .chips svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: #0284c7;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
     .intro {
-      margin: 22px 0 0;
-      line-height: 1.9;
+      margin: 20px 0 0;
+      line-height: 2;
       font-size: 1.05rem;
+    }
+
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .lead {
+      margin: 0;
+      color: #312e81;
+      line-height: 1.95;
+    }
+
+    .duties {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .duties article {
+      padding: 16px 14px 14px;
+      border-radius: 18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(238, 242, 255, 0.9));
+      border: 1px solid var(--line);
+    }
+
+    .icon {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      background: linear-gradient(145deg, #e0f2fe, #ede9fe);
+    }
+
+    .icon svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: #4f46e5;
+      stroke-width: 1.7;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .duties h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+    }
+
+    .duties p {
+      margin: 0;
+      color: #3730a3;
+      font-size: 0.9rem;
+      line-height: 1.75;
     }
 
     .skills {
       list-style: none;
-      margin: 26px 0 0;
+      margin: 14px 0 0;
       padding: 0;
       display: grid;
-      gap: 12px;
+      gap: 10px;
     }
 
     .skills li {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 16px;
-      background: #f0f9ff;
-      border: 1px solid #e0f2fe;
-      line-height: 1.7;
+      background: linear-gradient(90deg, rgba(224, 242, 254, 0.85), rgba(237, 233, 254, 0.9));
+      border: 1px solid var(--line);
+      font-weight: 700;
     }
 
-    .skills b {
-      flex: 0 0 32px;
-      width: 32px;
-      height: 32px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: var(--sky);
-      color: #fff;
-      font-size: 0.95rem;
+    .skills .icon {
+      margin: 0;
+      flex: 0 0 40px;
     }
 
     .mail {
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-top: 28px;
-      min-height: 52px;
+      gap: 8px;
+      margin-top: 22px;
+      min-height: 54px;
       padding: 14px 18px;
       border-radius: 16px;
-      background: var(--sky-deep);
+      background: linear-gradient(90deg, #0284c7 0%, #4f46e5 55%, #7c3aed 100%);
       color: #fff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 1rem;
       line-height: 1.6;
       text-align: center;
-      overflow-wrap: anywhere;
-      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.28);
+      overflow-wrap: break-word;
+      box-shadow: 0 14px 28px rgba(79, 70, 229, 0.32);
+    }
+
+    .mail svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .mail:hover,
     .mail:focus-visible {
-      background: #0369a1;
+      filter: brightness(1.08);
     }
 
     .mail:focus-visible {
-      outline: 3px solid #7dd3fc;
+      outline: 3px solid #c4b5fd;
       outline-offset: 3px;
     }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 12px;
-        place-items: start center;
-      }
+    @media (max-width: 720px) {
+      .duties { grid-template-columns: 1fr; }
+    }
 
-      main {
-        border-radius: 22px;
-        padding: 28px 18px 22px;
-      }
-
-      .intro {
-        font-size: 1rem;
-      }
-
-      .skills li {
-        align-items: flex-start;
-      }
+    @media (max-width: 520px) {
+      .scene { padding: 14px 12px 20px; }
+      main { border-radius: 24px; padding: 22px 16px 18px; }
+      header { align-items: flex-start; }
+      .mark { width: 58px; height: 58px; flex-basis: 58px; border-radius: 18px; font-size: 1.45rem; }
+      .intro, .lead { font-size: 0.98rem; }
+      .mail { font-size: 0.86rem; padding-inline: 12px; }
+      .orb-a, .orb-b { opacity: 0.55; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <p class="badge"><span></span>صفحه شخصی</p>
-    <h1>مارال</h1>
-    <p class="role">پشتیبانی فنی</p>
-    <p class="intro">
-      کنار کاربران می‌مانم تا مشکل نرم‌افزار روشن و قابل پیگیری شود.<br>
-      از داده و لاگ شروع می‌کنم و تا رسیدن به علت اصلی خطا ادامه می‌دهم.
-    </p>
-    <ul class="skills">
-      <li><b>۱</b>کار با SQL</li>
-      <li><b>۲</b>بررسی و عیب‌یابی مشکلات نرم‌افزار</li>
-      <li><b>۳</b>خواندن لاگ سیستم</li>
-    </ul>
-    <a class="mail" href="mailto:maral.hedayati201167@gmali.com">maral.hedayati201167@gmali.com</a>
-  </main>
+  <div class="scene">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <svg class="nodes" viewBox="0 0 1200 800" aria-hidden="true">
+      <g fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.4">
+        <path d="M90 140h80l28 28h70" />
+        <path d="M1040 180h-90l-24 24h-60" />
+        <path d="M160 640h120l30-30h80" />
+      </g>
+      <g fill="#fff">
+        <circle cx="90" cy="140" r="4" />
+        <circle cx="268" cy="168" r="4" />
+        <circle cx="1040" cy="180" r="4" />
+        <circle cx="866" cy="204" r="4" />
+        <circle cx="160" cy="640" r="4" />
+        <circle cx="390" cy="610" r="4" />
+      </g>
+    </svg>
+
+    <main>
+      <header>
+        <div class="mark" aria-hidden="true">م</div>
+        <div>
+          <p class="kicker">پروفایل فنی</p>
+          <h1>مارال</h1>
+          <p class="role">پشتیبانی فنی</p>
+        </div>
+      </header>
+
+      <ul class="chips">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+          SQL
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="2"/></svg>
+          لاگ سیستم
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h6v6H9z"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>
+          عیب‌یابی
+        </li>
+      </ul>
+
+      <p class="intro">
+        کنار کاربران می‌مانم تا مشکل نرم‌افزار روشن و قابل پیگیری شود.<br>
+        از داده و لاگ شروع می‌کنم و تا رسیدن به علت اصلی خطا ادامه می‌دهم.
+      </p>
+
+      <h2>درباره شغل</h2>
+      <p class="lead">
+        در پشتیبانی فنی، گزارش خطا را می‌گیرم، آن را روی سیستم بازسازی می‌کنم و مسیر رخداد را از سمت نرم‌افزار دنبال می‌کنم. کارم فقط پاسخ دادن نیست؛ باید مشخص شود خطا از داده آمده، از منطق برنامه، یا از خود محیط اجرا.
+      </p>
+
+      <div class="duties">
+        <article>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+          </div>
+          <h3>داده و SQL</h3>
+          <p>رکوردها را با پرس‌وجو بررسی می‌کنم تا ببینم مقدار نادرست از کجا وارد شده است.</p>
+        </article>
+        <article>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 7h16v11H4z"/><path d="M8 7V5h8v2"/><path d="M8 12h8M8 15h5"/></svg>
+          </div>
+          <h3>لاگ سیستم</h3>
+          <p>رد زمان، خطا و درخواست را در لاگ می‌خوانم و نقطهٔ شکست را جدا می‌کنم.</p>
+        </article>
+        <article>
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13 6l-2 12"/></svg>
+          </div>
+          <h3>عیب‌یابی نرم‌افزار</h3>
+          <p>نشانه را از علت جدا می‌کنم و نتیجه را شفاف برای کاربر یا تیم فنی می‌نویسم.</p>
+        </article>
+      </div>
+
+      <h2>مهارت‌ها</h2>
+      <ul class="skills">
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+          </span>
+          کار با SQL
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-3.5-3.5"/><path d="M11 8v3l2 2"/></svg>
+          </span>
+          بررسی و عیب‌یابی مشکلات نرم‌افزار
+        </li>
+        <li>
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M7 6v.01M7 12v.01M7 18v.01"/></svg>
+          </span>
+          خواندن لاگ سیستم
+        </li>
+      </ul>
+
+      <a class="mail" href="mailto:maral.hedayati201167@gmali.com">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/></svg>
+        <span>maral.hedayati201167@<wbr>gmali.com</span>
+      </a>
+    </main>
+  </div>
 </body>
 </html>
